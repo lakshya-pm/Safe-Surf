@@ -1,0 +1,24 @@
+# Hosts the community server on Render. See docs/hosting.md.
+services:
+  - type: web
+    name: safe-surf
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Render's edge sets this one itself, so visitors can't fake it.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      - key: SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

@@ -1,0 +1,41 @@
+{
+  "name": "safe-surf",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser extension that warns you about bad sites other people have reported, without telling anyone where you browse.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node server/src/main.ts",
+    "demo": "node scripts/demo.ts",
+    "build": "node extension/build.ts",
+    "package": "node extension/build.ts --zip",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/unit/*.test.ts\" \"tests/server/*.test.ts\"",
+    "test:e2e": "node extension/build.ts --api http://localhost:8790 --out dist-e2e && node --test --test-concurrency=1 \"tests/e2e/*.test.ts\"",
+    "lists:filters": "node scripts/build-filters.ts",
+    "lists:popular": "node scripts/build-popular.ts",
+    "measure:attacks": "node scripts/measure-attacks.ts",
+    "measure:lookalikes": "node scripts/measure-lookalikes.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/formbody": "^9.0.2",
+    "@fastify/rate-limit": "^11.3.1",
+    "@noble/hashes": "^2.5.1",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "tldts": "^7.6.10"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

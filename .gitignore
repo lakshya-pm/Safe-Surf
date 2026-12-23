@@ -1,46 +1,14 @@
-# Windows system files
-desktop.ini
-Thumbs.db
-ehthumbs.db
-$RECYCLE.BIN/
-
-# Dependency directories
 node_modules/
-npm-debug.log
-yarn-error.log
-
-# Environment variables
+dist/
+dist-e2e/
+.data/
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# MongoDB data directory
-data/
-
-# IDE and editor files
+*.log
+*.zip
+*.crx
+*.pem
+.DS_Store
+Thumbs.db
+desktop.ini
 .idea/
 .vscode/
-*.swp
-*.swo
-.DS_Store
-
-# Build files
-dist/
-build/
-*.zip
-
-# Logs
-logs
-*.log
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
-
-# Extension packaging
-*.crx
-*.pem 
