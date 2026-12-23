@@ -9,6 +9,7 @@ section { padding: 1rem 1.15rem; }
 #community > * + *, form > * + * { margin-top: .75rem; }
 #live:empty { display: none; }
 #live:empty + * { margin-top: 0; }
+#blocking.away { display: none; }
 #blocking { border-top: 1px solid var(--line); }
 .row { display: flex; gap: .5rem; }
 .row button { flex: 1; }

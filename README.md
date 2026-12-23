@@ -75,7 +75,7 @@ More: [how it works](docs/how-it-works.md), [putting it online](docs/hosting.md)
 
 ## Versions
 
-Version 2 is a rewrite. The original version from March 2025 is kept unchanged under the tag [`v1.0-original`](../../tree/v1.0-original).
+Version 2 is a rewrite. The original version from March 2025 is kept unchanged in this repository's history: [browse it here](../../tree/7fd3e13662df74ea6275edd302999a404eeb41b6).
 
 ## Credits
 

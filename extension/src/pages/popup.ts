@@ -98,11 +98,13 @@ async function render() {
 function openForm(open: boolean) {
   $('form').hidden = !open;
   $('choices').hidden = open;
+  // Browsers cut menus off at 600 pixels, and the form needs the room.
+  $('blocking').classList.toggle('away', open);
   if (open) $('categories').querySelector('input')?.focus();
 }
 
 async function submit(key: string, kind: 'danger' | 'safe', category: Category | null, note: string | null) {
-  $('form').hidden = true;
+  openForm(false);
   await attempt(() => ask({ type: 'report', key, kind, category, note }));
 }
 
