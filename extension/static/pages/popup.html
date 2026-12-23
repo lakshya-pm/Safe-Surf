@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Safe Surf</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <section id="verdict" class="verdict" aria-live="polite">
+      <p id="host" class="address"></p>
+      <h1 id="title">Checking</h1>
+      <div id="reasons"></div>
+    </section>
+
+    <section id="community">
+      <p id="live" class="soft"></p>
+      <div id="invite" hidden>
+        <p>Report bad sites and see how many others did.</p>
+        <button id="join">See how it works</button>
+      </div>
+      <div id="own" hidden>
+        <p id="own-text"></p>
+        <button id="withdraw" class="link">Take it back</button>
+      </div>
+      <div id="choices" class="row" hidden>
+        <button id="report">Report this site</button>
+        <button id="fine" class="quiet">It's fine</button>
+      </div>
+      <form id="form" hidden>
+        <fieldset>
+          <legend>What's wrong with it?</legend>
+          <div id="categories"></div>
+        </fieldset>
+        <label for="note">Anything a moderator should know? <span class="soft">Optional</span></label>
+        <textarea id="note" rows="2" maxlength="280"></textarea>
+        <p class="soft small">Sends <strong id="sends" class="address"></strong>, your choice and this note. Not the full address, and not who you are.</p>
+        <div class="row"><button>Send report</button><button id="cancel" type="button" class="quiet">Cancel</button></div>
+      </form>
+      <p id="problem" role="alert" hidden></p>
+    </section>
+
+    <section id="blocking">
+      <label class="switch"><span><strong id="blocked">Ad and tracker blocking</strong><br><span id="blocked-detail" class="soft small"></span></span><input id="block" type="checkbox"></label>
+    </section>
+  </main>
+  <footer><span id="fresh" class="soft small"></span><button id="settings" class="link small">Settings</button></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

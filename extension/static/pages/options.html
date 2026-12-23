@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Surf settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <main>
+    <h1>Settings</h1>
+    <section class="panel">
+      <label class="switch"><span><strong>Community reporting</strong><br><span class="soft">Report sites and see live counts. <a href="welcome.html">What it sends</a></span></span><input type="checkbox" data-setting="community"></label>
+      <label class="switch"><span><strong>Look-alike check</strong><br><span class="soft">Warns when an address imitates a well-known name. Runs on your device.</span></span><input type="checkbox" data-setting="lookalikes"></label>
+      <label class="switch"><span><strong>Block ads</strong></span><input type="checkbox" data-setting="ads"></label>
+      <label class="switch"><span><strong>Block trackers</strong></span><input type="checkbox" data-setting="trackers"></label>
+    </section>
+    <section class="panel">
+      <h2>Warning lists</h2>
+      <p id="community-state"></p>
+      <p id="feed-state"></p>
+      <button id="refresh" class="quiet">Check for updates</button>
+    </section>
+    <section class="panel">
+      <h2>Your reports</h2>
+      <p id="no-reports" class="soft">You haven't reported anything.</p>
+      <ul id="reports" class="sites"></ul>
+      <button id="forget" class="quiet" hidden>Delete my reports</button>
+      <p id="forgotten" role="status"></p>
+    </section>
+    <section class="panel">
+      <h2>Sites you trust</h2>
+      <p id="no-trusted" class="soft">None. Trusted sites never show a warning.</p>
+      <ul id="trusted" class="sites"></ul>
+    </section>
+    <section class="panel">
+      <h2>Server</h2>
+      <p class="soft">Groups can run their own Safe Surf server, with their own reports and moderators.</p>
+      <form id="server-form">
+        <label class="field" for="server">Address</label>
+        <input id="server" type="url" required>
+        <p id="server-state" role="status"></p>
+        <button class="quiet">Save</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

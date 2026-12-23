@@ -1,0 +1,24 @@
+body { width: 360px; font-size: .9375rem; }
+.small { font-size: .8125rem; }
+section { padding: 1rem 1.15rem; }
+.verdict { background: var(--tone, var(--surface)); color: var(--on-tone, var(--ink)); border-bottom: 1px solid var(--line); }
+.verdict h1 { font-size: 1.4rem; margin-block: .1rem .3rem; }
+.verdict p + p { margin-top: .3rem; }
+.verdict.danger { --tone: #a3211a; --on-tone: #fff; }
+.verdict.caution { --tone: #f6c14b; --on-tone: #33240a; }
+#community > * + *, form > * + * { margin-top: .75rem; }
+#live:empty { display: none; }
+#live:empty + * { margin-top: 0; }
+#blocking { border-top: 1px solid var(--line); }
+.row { display: flex; gap: .5rem; }
+.row button { flex: 1; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend, form > label { font-weight: 600; padding: 0; }
+#categories { margin-top: .4rem; display: grid; }
+#categories label { display: flex; gap: .6rem; align-items: center; padding: .3rem 0; cursor: pointer; }
+#categories input { accent-color: var(--sea); width: 1.05rem; height: 1.05rem; margin: 0; }
+form > label { display: block; }
+form .soft { font-weight: 400; }
+form .soft strong { font-weight: 600; }
+#problem { color: var(--danger); }
+footer { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1.15rem; border-top: 1px solid var(--line); }

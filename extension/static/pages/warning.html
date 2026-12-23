@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Surf stopped this page</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+  <main id="main" hidden>
+    <p id="site" class="address"></p>
+    <h1 id="title"></h1>
+    <div id="reasons"></div>
+    <div class="actions"><button id="back">Go back to safety</button></div>
+    <p id="help">Already paid or shared details with it? In India, call <strong>1930</strong> or report it at <a href="https://cybercrime.gov.in" rel="noreferrer">cybercrime.gov.in</a>. Tell your bank straight away.</p>
+    <details>
+      <summary>I know this site</summary>
+      <p>If the warning is wrong, you can <a id="dispute" rel="noreferrer">dispute it</a>. If you open the site anyway, don't enter passwords, card details or one-time codes.</p>
+      <div class="actions"><button id="once" class="quiet">Open it this time</button><button id="always" class="quiet">Always trust this site</button></div>
+    </details>
+    <p id="problem" role="alert" hidden></p>
+  </main>
+  <script type="module" src="warning.js"></script>
+</body>
+</html>

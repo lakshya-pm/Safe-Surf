@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Safe Surf: community scam warnings",
+  "short_name": "Safe Surf",
+  "description": "Stops you before you open a site other people reported as a scam. Checks happen on your device. Also blocks ads and trackers.",
+  "minimum_chrome_version": "123",
+  "icons": { "16": "icons/safe-16.png", "32": "icons/safe-32.png", "48": "icons/safe-48.png", "128": "icons/safe-128.png" },
+  "action": {
+    "default_title": "Safe Surf",
+    "default_popup": "pages/popup.html",
+    "default_icon": { "16": "icons/safe-16.png", "32": "icons/safe-32.png" }
+  },
+  "options_page": "pages/options.html",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["declarativeNetRequest", "storage", "unlimitedStorage", "alarms", "scripting", "activeTab"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src http: https:; object-src 'none'; frame-ancestors 'none'"
+  },
+  "web_accessible_resources": [{ "resources": ["pages/warning.html"], "matches": ["http://*/*", "https://*/*"] }],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "ads", "enabled": true, "path": "rules/ads.json" },
+      { "id": "trackers", "enabled": true, "path": "rules/trackers.json" }
+    ]
+  }
+}

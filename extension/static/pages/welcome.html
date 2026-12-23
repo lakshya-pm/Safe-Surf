@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Safe Surf</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <main>
+    <h1>You're protected. Want to protect others too?</h1>
+    <p>Safe Surf already stops known scam sites and blocks ads and trackers. It checks addresses on your device and doesn't send them anywhere.</p>
+    <section class="panel">
+      <h2>Community reporting</h2>
+      <p>Turn this on to report bad sites, and to see how many people reported the one you're on. Here is everything it sends to the Safe Surf server:</p>
+      <dl>
+        <dt>When you report a site</dt>
+        <dd>The site's name, such as example.com, what kind of problem it is, and your note if you write one. A random code marks reports from this browser, so nobody can vote twice. The full page address isn't sent.</dd>
+        <dt>When you open the Safe Surf menu</dt>
+        <dd>Four characters of a scrambled version of the site's name. Thousands of sites share them, so it doesn't reveal which one you're on.</dd>
+      </dl>
+      <p>No account, name or email. You can delete your reports in Settings. <a id="privacy" rel="noreferrer">Full privacy policy</a></p>
+      <div class="actions"><button id="agree">Agree and turn on</button><button id="skip" class="quiet">Not now</button></div>
+    </section>
+    <p id="done" role="status" hidden></p>
+  </main>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>
