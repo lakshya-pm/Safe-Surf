@@ -4,9 +4,9 @@
 
 Safe Surf is a browser extension that does for websites what Truecaller does for phone calls. People report fake shops, phishing pages and scams. Once enough independent people agree, everyone else is stopped before the page opens.
 
-[![Demo: Asha reports a fake shop from the extension's menu, more people report it, and Ravi is stopped before the shop loads](docs/demo.gif)](docs/demo.mp4)
+![Demo: Asha reports a fake shop from the extension's menu, more people report it, and Ravi is stopped before the shop loads](docs/demo.gif)
 
-[Watch the 40-second video in full quality](docs/demo.mp4)
+The same 40 seconds as a sharper video: [download demo.mp4](docs/demo.mp4?raw=true) (under 1 MB)
 
 > [!IMPORTANT]
 > This page and the video describe **version 2**, a rewrite that lives on the [`community-protection`](../../tree/community-protection) branch. The files listed above, on `master`, are still the **original version from March 2025**. Version 2 has not been merged or published yet.
