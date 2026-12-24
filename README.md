@@ -2,22 +2,28 @@
 
 **When someone gets scammed by a website, the next person sees a warning first.**
 
-Safe Surf is a browser extension that works like a spam-call blocker for websites. People report fake shops, phishing pages and scams. Once enough independent people agree, everyone else is stopped before the page opens.
+Safe Surf is a browser extension that does for websites what Truecaller does for phone calls. People report fake shops, phishing pages and scams. Once enough independent people agree, everyone else is stopped before the page opens.
 
-![A full-page warning: other people warned about this site, 12 people reported it](docs/images/warning.png)
+[![Demo: Asha reports a fake shop from the extension's menu, more people report it, and Ravi is stopped before the shop loads](docs/demo.gif)](docs/demo.mp4)
 
-- **Report a site in a few clicks**, with no account.
-- **Be stopped before the site loads.** The browser blocks it before sending a single request.
-- **Hard to fake.** New, repeated and same-network reports count for little, and suspicious crowds wait for a moderator.
-- **Fair to site owners.** Anyone can dispute a warning, and every moderator decision is public with its reason.
-- **Private.** The sites you visit are checked on your device and never sent to the server.
-- It also checks a public phishing list, flags addresses that imitate banks and well-known names, and blocks ads and trackers.
+[Watch the 40-second video in full quality](docs/demo.mp4)
 
-![The menu: reporting a site, a site to be careful with, and a dangerous site](docs/images/menu.png)
+## What it does
 
-## Try it
+- **Report a site in a few clicks.** There is no account. Only the site's name, the kind of problem and your optional note are sent.
+- **Stops you before a dangerous site loads.** The browser blocks it before sending it a single request. Sites with some doubt get a banner instead.
+- **Is hard to fool.** New installs and repeated reports from one network count for little. A sudden crowd of new reporters waits for a moderator.
+- **Is fair to site owners.** Anyone can dispute a warning, and every moderator decision is public with its reason.
+- **Keeps your browsing private.** Addresses are checked on your device against downloaded lists. They are never sent to the server. The live counts in the menu ask for a whole group of sites at once, so they don't reveal which one you're on.
+- **Helps before anyone has reported a site.** It checks a public phishing list, flags addresses that imitate banks and well-known names, and blocks ads and trackers.
 
-You need Node 22.18 or later.
+| A site other people reported | Suspicious reports waiting for a moderator |
+| --- | --- |
+| ![Full-page warning: 7 people reported this site, mostly as a fake shop](docs/images/warning.png) | ![Moderation page: eight reports from brand-new installs, with a reason box and two buttons](docs/images/moderation.png) |
+
+## Try it on your computer
+
+You need [Node](https://nodejs.org) 22.18 or later, and Chrome, Edge or Brave.
 
 ```bash
 npm install
@@ -25,7 +31,22 @@ npm run build
 npm run demo
 ```
 
-Then open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick the `dist` folder. The demo prints three example sites to visit: one blocked, one with a banner and one waiting for a moderator.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and pick the `dist` folder.
+3. Visit the three sites the demo prints: one is blocked, one shows a banner, and one waits for a moderator.
+
+## How a report becomes a warning
+
+```mermaid
+flowchart LR
+    A[Someone reports a site] --> B[Server weighs who reported it]
+    B -->|a few trusted people| C[Banner: be careful]
+    B -->|more, on different networks| D[Blocked before it loads]
+    B -->|new installs, a well-known site or a disagreement| E[A moderator decides]
+    E --> D & F[Cleared, with a public reason]
+```
+
+Every browser downloads the list of warned sites every 30 minutes and does the blocking itself. The scoring rules are explained in [how it works](docs/how-it-works.md).
 
 ## How well it works
 
