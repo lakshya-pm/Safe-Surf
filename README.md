@@ -53,7 +53,7 @@ The fourth row is the real weak spot. [How it works](docs/how-it-works.md) expla
 
 It is tuned to almost never raise a false alarm, so it catches only a small share. It is a backup for sites nobody has reported yet, not the main protection.
 
-**Large lists.** In a one-off test with a list of 468,067 sites, all 20 sampled sites were stopped without receiving a request. The list was in force 3.5 seconds after the download began, and opening a page took 43 ms with and without it.
+**Large lists.** In a one-off test with a list of 468,067 sites, all 20 sampled sites were stopped without receiving a request. The list was in force 3.5 seconds after the download began, and opening a page took 43 ms with and without it. The same check with the real phishing list on 24 December 2026 (391,432 addresses) also stopped 20 of 20.
 
 ## How it is built
 

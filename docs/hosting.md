@@ -7,6 +7,8 @@ The server needs Node 22.18 or later and Postgres. This uses the free plans of N
 3. Open `https://<your-server>/health`. It should answer `"ok": true`, and `feed` should grow above 0 within a few minutes.
 4. Build the extension for that server: `npm run package -- --api https://<your-server>`. This makes `safe-surf-2.0.0.zip` for the Chrome Web Store.
 
+With the full phishing list loaded, the server used about 275 MB of memory, which fits the 512 MB of a free Render server.
+
 Render's free servers sleep when nobody uses them and take up to a minute to wake. The extension waits, and warnings already downloaded keep working meanwhile.
 
 ## Settings
